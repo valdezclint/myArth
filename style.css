@@ -1,0 +1,497 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* DARK MODE CORE COLORS */
+body {
+    background-color: #0d0f12; 
+    color: #ffffff;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR REFINEMENT */
+.sidebar {
+    width: 260px;
+    background-color: #14171c;
+    border-right: 1px solid #22272e;
+    padding: 2rem 1.5rem;
+}
+
+.profile-section h2 { font-size: 1.2rem; margin-top: 0.5rem; }
+.role-title { color: #8b949e; font-size: 0.8rem; }
+
+.nav-menu { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 2rem; }
+.nav-item {
+    color: #c9d1d9;
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+.nav-item.active, .nav-item:hover {
+    background-color: #21262d;
+    color: #58a6ff;
+}
+
+/* MAIN CONTENT WORKSPACE */
+
+/*  <!-- ======================================================= -->
+    <!-- VIEW A: JOB APPLICATIONS VIEW (Our existing dashboard)  -->
+    <!-- ======================================================= --> */
+
+.main-content {
+    flex: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem;
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.header-row h1 { font-size: 1.8rem; font-weight: 500; }
+
+.reset-btn {
+    background: #21262d;
+    border: none;
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* HORIZONTAL PROGRESS BARS */
+.progress-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.progress-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.bar-label {
+    width: 110px;
+    font-size: 0.9rem;
+    color: #8b949e;
+}
+
+.progress-bar {
+    flex: 1;
+    padding: 0.5rem;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* Colored themes directly matching your interface mockup */
+.applied-bar .progress-bar { background-color: #4285f4; color: white; }
+.interview-bar .progress-bar { background-color: #8cd88c; color: #113811; }
+.offer-bar .progress-bar { background-color: #f1b04c; color: #3a2200; }
+
+/* TABLE HEADERS */
+.table-headers {
+    display: flex;
+    justify-content: space-between;
+    color: #8b949e;
+    font-size: 0.9rem;
+    padding: 0 1rem;
+    margin-bottom: 1rem;
+}
+
+/* RESTRUCTURING: DATABASE DATA TABLE VIEW */
+.db-table {
+    width: 100%;
+    margin-bottom: 2rem;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #0d1117;
+}
+
+.table-headers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background-color: #161b22;
+    padding: 1rem;
+    color: #8b949e;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-bottom: 0.5px solid #30363d;
+}
+
+.table-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 1rem;
+    border-bottom: 1px solid #21262d;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+/* INTERACTIVE CLICKABLE STATUS CELL */
+.status-cell {
+    cursor: pointer;
+    font-weight: 600;
+    width: fit-content;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    transition: background 0.2s ease;
+}
+.status-cell:hover {
+    filter: brightness(1.3);
+}
+
+/* Status colors within the rows */
+.status-applied { color: #58a6ff; background: rgba(88, 166, 255, 0.1); }
+.status-interviewing { color: #7ee787; background: rgba(126, 231, 135, 0.1); }
+.status-offer { color: #daaa3f; background: rgba(218, 170, 63, 0.1); }
+
+/* INTERACTIVE DELETE BUTTON CELL */
+.delete-btn {
+    background: rgba(248, 81, 73, 0.1); /* Very faint soft red background tint */
+    color: #f85149;                      /* Muted red text color to start */
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    width: fit-content;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;           /* Smooth transition animations */
+    justify-self: start;                   /* Automatically right-aligns inside our grid */
+}
+
+/* THE HOVER EFFECT: Flips to a solid red button when your mouse rolls over it */
+.delete-btn:hover {
+    background-color: #f85149;           /* Bright solid red background */
+    color: #ffffff;                      /* Changes text to crisp white */
+    transform: none;                     /* Removes old scale pop */
+}
+
+/* NULL STATE ALERT FALLBACK */
+.empty-state-message {
+    text-align: center;
+    padding: 4rem 2rem;
+    border: 2px dashed #30363d;
+    border-radius: 8px;
+    color: #8b949e;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    background-color: #14171c;
+}
+
+/* METRICS COMPONENT */
+.metrics-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    margin-bottom: 2.5rem;
+}
+
+.metric-box { text-align: center; }
+.metric-title { font-size: 0.75rem; color: #8b949e; letter-spacing: 1px; }
+.metric-value { font-size: 1.8rem; font-weight: bold; margin-top: 0.25rem; }
+.divider { width: 1px; height: 40px; background-color: #30363d; }
+
+/* FOOTER CONTROL BAR */
+.action-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.action-btn {
+    background: #21262d;
+    color: white;
+    border: 1px solid #30363d;
+    padding: 0.75rem 2rem;
+    border-radius: 20px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.action-btn:hover {
+    background: #2f333a;
+    border-color: #6f7f92;
+}
+
+.primary-btn { background: #2f333a; border-color: #444c56; }
+.outline-btn { background: transparent; border-radius: 15px; font-size: 0.85rem; padding: 0.4rem 1.2rem; }
+
+.filter-box { display: flex; align-items: center; gap: 0.7rem; font-size: 0.9rem; }
+.dropdown {
+    background: #161b22;
+    color: white;
+    border: 1px solid #30363d;
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+}
+
+/*  <!-- ======================================================= -->
+    <!-- VIEW B: TECHNICAL REVIEW VIEW (Your New Document Hub)   -->
+    <!-- ======================================================= --> */
+
+/* APPLICATION INPUT MODAL STYLE */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center;
+}
+.modal.hidden { display: none; }
+.modal-content {
+    background: #161b22; border: 1px solid #30363d; padding: 2rem; border-radius: 8px;
+    display: flex; flex-direction: column; gap: 1rem; width: 320px;
+}
+.modal-content input, .modal-content select {
+    background: #0d1117; border: 1px solid #30363d; color: white; padding: 0.5rem; border-radius: 4px;
+}
+
+
+/* VIEW MANAGEMENT STRATEGY: Panel Visibility states */
+.view-panel { display: block; }
+.view-panel.hidden-panel { display: none; }
+
+/* UPLOAD WIDGET CONTAINER */
+.upload-box {
+    background-color: #14171c;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+.upload-box h3 { font-size: 1.1rem; margin-bottom: 1rem; color: #8b949e;}
+.upload-form-row {
+    display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+}
+.upload-form-row input[type="text"] {
+    flex: 2; background: #0d1117; border: 1px solid #30363d; color: white; padding: 0.5rem; border-radius: 4px;
+}
+.upload-form-row input[type="file"] {
+    flex: 1; font-size: 0.85rem; color: #8b949e;
+}
+
+/* CATEGORICAL STRUCTURE GRID MATRIX */
+.categories-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+}
+.category-card {
+    background: #14171c; border: 1px solid #30363d; border-radius: 8px; overflow: hidden; min-height: 200px;
+}
+.category-header {
+    padding: 0.75rem 1rem; font-weight: bold; font-size: 1rem;
+}
+/* Assign subtle signature branding accent highlights for each separate section track */
+.java-header { background-color: rgba(224, 56, 44, 0.15); color: #f85149; }
+.spring-header { background-color: rgba(46, 160, 67, 0.15); color: #57f287; }
+.js-header { background-color: rgba(247, 223, 30, 0.1); color: #f7df1e; }
+.ee-header { background-color: rgba(147, 112, 219, 0.15); color: #b39ddb; }
+.docker-header { background-color: rgba(88, 166, 255, 0.15); color: #58a6ff; }
+.git-header { background-color: rgba(240, 140, 0, 0.15); color: #f1b04c; }
+
+/* DOCUMENT ITERATION BLOCK STYLES */
+.material-list { padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.empty-text { color: #484f58; font-size: 0.9rem; font-style: italic; text-align: center; margin-top: 2rem; }
+
+.doc-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #0d1117; border: 1px solid #21262d; padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.9rem;
+}
+.doc-link { color: #58a6ff; text-decoration: none; font-weight: 500; }
+.doc-link:hover { text-decoration: underline; }
+
+/*  <!-- ======================================================= -->
+    <!-- VIEW C: LEETCODE PROGRESS HUB                           -->
+    <!-- ======================================================= --> */
+
+/* LEETCODE WORKSPACE GRID SYSTEM */
+.code-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.code-form-row {
+    display: flex;
+    gap: 1rem;
+}
+.code-form input[type="text"] {
+    flex: 3; background: #0d1117; border: 1px solid #30363d; color: white; padding: 0.5rem; border-radius: 4px;
+}
+.code-form textarea {
+    background: #0d1117; border: 1px solid #30363d; color: #e6edf3; font-family: 'Courier New', Courier, monospace;
+    padding: 0.75rem; border-radius: 6px; resize: vertical; width: 100%;
+}
+
+/* CARDS STRUCTURAL REFINEMENTS */
+.problems-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.problem-card {
+    background: #14171c; border: 1px solid #30363d; border-radius: 8px; padding: 1.5rem;
+    display: flex; flex-direction: column; gap: 1rem;
+}
+.card-top-row {
+    display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #21262d; padding-bottom: 0.75rem;
+}
+.problem-meta { display: flex; align-items: center; gap: 0.75rem; }
+.platform-badge {
+    background: #21262d; color: #f1b04c; font-size: 0.75rem; font-weight: bold; padding: 0.2rem 0.6rem; border-radius: 4px;
+}
+.problem-prompt { color: #8b949e; font-size: 0.95rem; line-height: 1.4; white-space: pre-wrap; }
+
+/* /* CODEBOX WORKSPACE WINDOWS */
+.code-window-header {
+    font-size: 0.8rem; 
+    color: #8b949e; 
+    background: #161b22; 
+    padding: 0.4rem 0.75rem; 
+    border-radius: 6px 6px 0 0;
+    border-left: 1px solid #30363d; 
+    border-top: 1px solid #30363d; 
+    border-right: 1px solid #30363d; 
+    width: fit-content;
+}
+
+/* 💡 This styles the editable code block area inside your problem card */
+.problem-card textarea {
+    width: 100%;                          /* Spans exactly the full width of the card */
+    min-height: 250px;                    /* Automatically makes it big vertically */
+    background-color: #0d1117;            /* Dark mode background matching GitHub/LeetCode */
+    color: #e6edf3;                       /* Clean white/silver text for code readability */
+    border: 1px solid #30363d;            /* Dashboard border styling */
+    border-radius: 0 6px 6px 6px;         /* Rounds off corners nicely under the header tab */
+    padding: 1rem;                        /* Gives code text some breathing room */
+    font-family: 'Fira Code', 'Courier New', Courier, monospace; /* Monospace developer font */
+    line-height: 1.5;                     /* Clean code line spacing */
+    resize: vertical;                     /* Allows manual vertical adjustment if needed */
+}
+.card-actions { display: flex; gap: 1rem; align-items: center; margin-top: 0.5rem; }
+
+
+/* PILL TIMING STATUS FLAGS */
+.challenge-status { font-size: 0.8rem; font-weight: bold; border-radius: 12px; padding: 0.25rem 0.75rem; cursor: pointer; }
+.status-todo { color: #f85149; background: rgba(248, 81, 73, 0.1); }
+.status-done { color: #56f287; background: rgba(46, 160, 67, 0.15); }
+
+/* LINK OUT UTILITY BUTTONS */
+.compiler-btn { background: #1f6feb; border-color: #388bfd; font-size: 0.85rem; padding: 0.4rem 1.2rem; border-radius: 15px;}
+.compiler-btn:hover { background: #238636; border-color: #2ea44f; }
+
+/*  <!-- ======================================================= -->
+    <!-- VIEW D: MYNOTES & DECOUPLED STICKY BOARD                -->
+    <!-- ======================================================= --> */
+
+/* MYNOTES BOARD STRUCTURE */
+.notes-layout {
+    display: block;
+}
+
+.notes-sidebar-form {
+    margin-bottom: 0; /* Align perfectly with board */
+}
+
+.notes-board-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+}
+
+/* STICKY NOTE STYLING */
+.sticky-note {
+    background: #14171c;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+.sticky-note:hover {
+    transform: translateY(-2px);
+}
+
+.note-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.note-badge {
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: #21262d;
+}
+
+/* Decorative side indicator based on Priority Level */
+.priority-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.priority-High { background-color: #f85149; box-shadow: 0 0 6px #f85149; }
+.priority-Medium { background-color: #f1b04c; }
+.priority-Low { background-color: #56f287; }
+
+.note-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.note-body {
+    font-size: 0.9rem;
+    color: #c9d1d9;
+    white-space: pre-wrap;
+    line-height: 1.4;
+    background: transparent;
+    border: none;
+    resize: none;
+    width: 100%;
+    font-family: inherit;
+}
+.note-body:focus {
+    outline: none;
+    color: #58a6ff;
+}
+
+.note-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #21262d;
+    padding-top: 0.6rem;
+    margin-top: auto;
+}
+
+.note-timestamp {
+    font-size: 0.7rem;
+    color: #8b949e;
+}

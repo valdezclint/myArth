@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>myArth</title>
+        <!-- We link our CSS file here so the browser knows how to style this page -->
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+    <div class="dashboard-container">
+        
+        <!-- SIDEBAR SECTION: Profile and Navigation -->
+        <aside class="sidebar">
+            <!-- Your profile name goes here -->
+            <div class="profile-section">
+                <div class="avatar">🚀</div>
+                <h2>Arth</h2>
+                <p class="role-title">Aspiring Software Engineer</p>
+            </div>
+            
+            <!-- Navigation Links to switch sections later -->
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">💼 Job Applications</a>
+                <a href="#" class="nav-item">📚 Technical Review</a>
+                <a href="#" id="navLeetCode" class="nav-item">🧠 LeetCode Progress</a>
+                <a href="#" id="navInterview" class="nav-item">🧠 Interview Practice</a>
+                <a href="#" class="nav-item">📊 myNotes</a>
+            </nav>
+        </aside>
+
+    <!-- MAIN CONTENT AREA: Matches your image layout -->
+    <main class="main-content">
+
+    <!-- ======================================================= -->
+    <!-- VIEW A: JOB APPLICATIONS VIEW (Our existing dashboard)  -->
+    <!-- ======================================================= -->
+    <div id="jobApplicationsSection" class="view-panel">
+        <header class="header-row">
+            <h1>Application & Review Tracker</h1>
+            <button class="reset-btn" id="resetBtn">🔄</button>
+        </header>
+
+        <!-- 1. HORIZONTAL PROGRESS BARS -->
+        <section class="progress-section">
+            <div class="progress-wrapper applied-bar">
+                <span class="bar-label">Applied</span>
+                <div class="progress-bar"><span id="appliedCountText">Applied: 0</span></div>
+            </div>
+            <div class="progress-wrapper interview-bar">
+                <span class="bar-label">Interviewing</span>
+                <div class="progress-bar"><span id="interviewCountText">Interviewing: 0</span></div>
+            </div>
+            <div class="progress-wrapper offer-bar">
+                <span class="bar-label">Offer</span>
+                <div class="progress-bar"><span id="offerCountText">Offer: 0</span></div>
+            </div>
+        </section>
+
+        <!-- 2. THE DATABASE TABLE SYSTEM -->
+        <div class="db-table">
+            <!-- Headers are now static and always visible here -->
+            <div class="table-headers">
+                <span>Company</span>
+                <span>Role</span>
+                <span >Status </span>
+                <span class="action-header">Action</span>
+            </div>
+
+            <!-- Only the data rows or empty alert will change here -->
+            <div id="trackingWorkspace">
+                <!-- JavaScript dynamically injects table rows or empty text here -->
+            </div>
+        </div>
+
+        <!-- 3. BOTTOM METRICS PANEL -->
+        <section class="metrics-row">
+            <div class="metric-box">
+                <p class="metric-title">APP COUNT</p>
+                <p class="metric-value" id="totalApps">0</p>
+            </div>
+            <div class="divider"></div>
+            <div class="metric-box">
+                <p class="metric-title">INTERVIEW RATE</p>
+                <p class="metric-value" id="interviewRate">0%</p>
+            </div>
+        </section>
+
+        <!-- 4. INTERACTIVE FOOTER ACTIONS -->
+        <footer class="action-footer">
+            <button class="action-btn primary-btn" id="openFormBtn">Add Application</button>
+            <div class="filter-box">
+                <label>Status Filter</label>
+                <select id="statusFilter" class="dropdown">
+                    <option value="All">All</option>
+                    <option value="Applied">Applied</option>
+                    <option value="Interviewing">Interviewing</option>
+                    <option value="Offer">Offer</option>
+                </select>
+            </div>
+        </footer>
+
+        <!-- 5. APPLICATION INPUT MODAL BOX -->
+        <div id="formModal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Add New Job</h3>
+                <input type="text" id="companyInput" placeholder="Company Name" required>
+                <input type="text" id="roleInput" placeholder="Role Title" required>
+                <select id="statusInput">
+                    <option value="Applied">Applied</option>
+                    <option value="Interviewing">Interviewing</option>
+                    <option value="Offer">Offer</option>
+                </select>
+                <div class="modal-actions">
+                    <button class="action-btn" id="saveJobBtn">Save</button>
+                    <button class="action-btn outline-btn" id="closeFormBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- VIEW B: TECHNICAL REVIEW VIEW (Your New Document Hub)   -->
+    <!-- ======================================================= -->
+    <div id="technicalReviewSection" class="view-panel hidden-panel">
+        <header class="header-row">
+            <h1>Technical Review Material</h1>
+        </header>
+
+        <!-- UPLOAD MATERIAL FORM GRID -->
+        <section class="upload-box">
+            <h3>📥 Add Learning Material</h3>
+            <div class="upload-form-row">
+                <input type="text" id="materialTitleInput" placeholder="Material Title (e.g., Spring Boot Cheatsheet)">
+                
+                <select id="materialCategoryInput" class="dropdown">
+                    <option value="Java">Java</option>
+                    <option value="Spring Boot">Spring Boot</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="Java Enterprise">Java Enterprise</option>
+                    <option value="Docker">Docker</option>
+                    <option value="Git">Git</option>
+                </select>
+
+                <!-- Modern custom file choosing pointer input element -->
+                <input type="file" id="pdfFileInput" accept=".pdf , .doc, .docx, .txt, .xls, .xlsx">
+                
+                <button class="action-btn primary-btn" id="uploadMaterialBtn">Add Doc</button>
+            </div>
+        </section>
+
+        <!-- CATEGORY GRID WORKSPACE AREAS -->
+        <section class="categories-container">
+            <!-- Java Section Column -->
+            <div class="category-card">
+                <div class="category-header java-header">☕ Java</div>
+                <div class="material-list" id="javaList"><p class="empty-text">No documents uploaded yet</p></div>
+            </div>
+
+            <!-- Spring Boot Section Column -->
+            <div class="category-card">
+                <div class="category-header spring-header">🍃 Spring Boot</div>
+                <div class="material-list" id="springList"><p class="empty-text">No documents uploaded yet</p></div>
+            </div>
+
+            <!-- JavaScript Section Column -->
+            <div class="category-card">
+                <div class="category-header js-header">💛 JavaScript</div>
+                <div class="material-list" id="jsList"><p class="empty-text">No documents uploaded yet</p></div>
+            </div>
+
+            <!-- Java Enterprise Backend Section Column -->
+            <div class="category-card">
+                <div class="category-header ee-header">🏛️ Java Enterprise</div>
+                <div class="material-list" id="eeList"><p class="empty-text">No documents uploaded yet</p></div>
+            </div>
+
+            <!-- Docker Section Column -->
+            <div class="category-card">
+                <div class="category-header docker-header">🐳 Docker</div>
+                <div class="material-list" id="dockerList"><p class="empty-text">No documents uploaded yet</p></div>
+            </div>
+
+            <!-- Git Section Column -->
+            <div class="category-card">
+                <div class="category-header git-header">🐙 Git</div>
+                <div class="material-list" id="gitList"><p class="empty-text">No documents uploaded yet</p></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- APPLICATION INPUT MODAL BOX (Stays at bottom out of the way) -->
+    <div id="formModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Add New Job</h3>
+            <input type="text" id="companyInput" placeholder="Company Name" required>
+            <input type="text" id="roleInput" placeholder="Role Title" required>
+            <select id="statusInput">
+                <option value="Applied">Applied</option>
+                <option value="Interviewing">Interviewing</option>
+                <option value="Offer">Offer</option>
+            </select>
+            <div class="modal-actions">
+                <button class="action-btn" id="saveJobBtn">Save</button>
+                <button class="action-btn outline-btn" id="closeFormBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- VIEW C: LEETCODE & HACKERRANK TRACKER                  -->
+    <!-- ======================================================= -->
+    <div id="leetcodeSection" class="view-panel hidden-panel">
+        <header class="header-row">
+            <h1>LeetCode & HackerRank Problems</h1>
+        </header>
+
+        <!-- PROBLEM TRACKING FORM -->
+        <section class="upload-box">
+            <h3>🧠 Log a New Coding Challenge</h3>
+            <div class="code-form">
+                <div class="code-form-row">
+                    <input type="text" id="problemTitleInput" placeholder="Problem Title (e.g., 1. Two Sum)">
+                    <select id="problemPlatformInput" class="dropdown">
+                        <option value="LeetCode">LeetCode</option>
+                        <option value="HackerRank">HackerRank</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <textarea id="problemDescriptionInput" placeholder="Paste the problem statement or prompt text here..." rows="3"></textarea>
+                <textarea id="problemSolutionInput" placeholder="Paste your code solution or draft answer here..." rows="5"></textarea>
+                <button class="action-btn primary-btn" id="saveProblemBtn">Log Challenge</button>
+            </div>
+        </section>
+
+        <!-- LOGGED PROBLEMS WORKSPACE GRID -->
+        <section id="problemsWorkspace" class="problems-grid">
+            <!-- JavaScript dynamically injects problem cards here -->
+        </section>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- VIEW E: INTERVIEW PRACTICE (STAR & anti-script engine)  -->
+    <!-- ======================================================= -->
+    <div id="interviewSection" class="view-panel hidden-panel">
+        <header class="header-row">
+            <h1>🧠 Interview Practice System</h1>
+            <button class="action-btn primary-btn" id="openInterviewFormBtn">Add Practice Question</button>
+        </header>
+
+        <!-- Dynamic Practice Workspace Grid -->
+        <section class="problems-grid" id="interviewWorkspace">
+            <!-- JavaScript dynamically injects interview cards here -->
+        </section>
+
+        <!-- INTERVIEW QUESTION CREATION MODAL OVERLAY -->
+        <div id="interviewFormModal" class="modal hidden">
+            <div class="modal-content" style="width: 450px; max-height: 85vh; overflow-y: auto;">
+                <h3>📥 Add Interview Question</h3>
+                <div class="code-form">
+                    <input type="text" id="interviewQuestionInput" placeholder="Question (e.g., Tell me about a time you faced a bug...)">
+                    
+                    <div class="code-form-row">
+                        <select id="interviewCategoryInput" class="dropdown">
+                            <option value="Behavioral">🤝 Behavioral</option>
+                            <option value="Technical Core">☕ Technical Core (Java/Spring)</option>
+                            <option value="System Design">🏗️ System Design</option>
+                        </select>
+                    </div>
+
+                    <!-- Anti-script feature: Trigger phrases -->
+                    <input type="text" id="interviewTriggersInput" placeholder="Flash Keywords (e.g., Docker layer cache, Async thread block)">
+                    
+                    <p style="font-size: 0.8rem; color: #8b949e; margin-bottom: -5px;">STAR Framework Breakdown:</p>
+                    <textarea id="starSituationInput" placeholder="Situation: What was the context?" rows="2"></textarea>
+                    <textarea id="starTaskInput" placeholder="Task: What needed to be done?" rows="2"></textarea>
+                    <textarea id="starActionInput" placeholder="Action: What did YOU explicitly do? (Spring Boot / Docker details)" rows="3"></textarea>
+                    <textarea id="starResultInput" placeholder="Result: What was the quantifiable outcome?" rows="2"></textarea>
+
+                    <div class="modal-actions" style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                        <button class="action-btn primary-btn" id="saveInterviewBtn">Save Question</button>
+                        <button class="action-btn outline-btn" id="closeInterviewFormBtn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- VIEW E: MYNOTES & DECOUPLED STICKY BOARD                -->
+    <!-- ======================================================= -->
+    <div id="notesSection" class="view-panel hidden-panel">
+        <header class="header-row">
+            <h1>📊 myNotes & Workspace Reminders</h1>
+            <!-- NEW TOCKLE BUTTON -->
+        <button class="action-btn primary-btn" id="openNotesFormBtn">Add Note</button>
+        </header>
+
+        <!-- Dynamic Workspace Board -->
+        <section class="notes-board-area">
+            <div class="notes-board-grid" id="notesWorkspace">
+                <!-- JavaScript dynamically injects sticky notes or empty state here -->
+            </div>
+        </section>
+
+        <!-- NEW TOGGLABLE MODAL OVERLAY FOR NOTE CREATION -->
+        <div id="notesFormModal" class="modal hidden">
+            <div class="modal-content" style="width: 400px;">
+                <h3>📝 Create Note / Task</h3>
+                <div class="code-form">
+                    <input type="text" id="noteTitleInput" placeholder="Note Title (e.g., Mock Interview Prep)">
+                    
+                    <div class="code-form-row">
+                        <select id="noteTypeInput" class="dropdown">
+                            <option value="Reminder">⏰ Reminder</option>
+                            <option value="Todo">✅ Todo Task</option>
+                            <option value="Concept">💡 Tech Concept</option>
+                        </select>
+                        <select id="notePriorityInput" class="dropdown">
+                            <option value="Low">🟢 Low</option>
+                            <option value="Medium">🟡 Medium</option>
+                            <option value="High">🔴 High</option>
+                        </select>
+                    </div>
+
+                    <textarea id="noteContentInput" placeholder="Write out details, sub-tasks, or thoughts..." rows="6"></textarea>
+                    <div class="modal-actions" style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                        <button class="action-btn primary-btn" id="saveNoteBtn">Pin to Board</button>
+                        <button class="action-btn outline-btn" id="closeNotesFormBtn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </main>
+
+    </div>
+    <script src="app.js"></script>
+    
+</body>
+</html>
